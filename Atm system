@@ -1,0 +1,44 @@
+#include <stdio.h>
+
+int main() {
+    int pin = 1234, userPin, choice = 0;
+    float balance = 5000, amount;
+
+    printf("Enter PIN: ");
+    scanf("%d", &userPin);
+
+    // Check karein ki PIN sahi hai ya nahi
+    if (userPin != pin) {
+        printf("Wrong PIN! Access Denied.\n");
+        return 0;
+    }
+
+    // Jab tak user 4 (Exit) nahi dabata, menu chalta rahega
+    while (choice != 4) {
+        printf("\n1. Check Balance\n2. Deposit\n3. Withdraw\n4. Exit\nEnter choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1) {
+            printf("Balance = %.2f\n", balance);
+        }
+        else if (choice == 2) {
+            printf("Enter amount to deposit: ");
+            scanf("%f", &amount);
+            balance = balance + amount;
+            printf("New Balance = %.2f\n", balance);
+        }
+        else if (choice == 3) {
+            printf("Enter amount to withdraw: ");
+            scanf("%f", &amount);
+            if (amount <= balance) {
+                balance = balance - amount;
+                printf("New Balance = %.2f\n", balance);
+            } else {
+                printf("Not enough balance!\n");
+            }
+        }
+    }
+
+    printf("Thank you!\n");
+    return 0;
+}
